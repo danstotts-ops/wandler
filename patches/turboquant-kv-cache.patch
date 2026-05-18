@@ -1,7 +1,7 @@
 From 9f55c2f7d73e4c6fde4a7f51fd034c10b4cf188e Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Tue, 5 May 2026 22:59:33 +0200
-Subject: [PATCH 01/20] feat(turboquant): end-to-end TurboQuant KV cache
+Subject: [PATCH 01/21] feat(turboquant): end-to-end TurboQuant KV cache
  compression on CUDA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -4699,7 +4699,7 @@ index 000000000..9b5e8bd52
 From 1f79c7e30a5eb33d3baff755cded5b4bc7209442 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Tue, 5 May 2026 23:06:36 +0200
-Subject: [PATCH 02/20] turboquant(cuda): drop bulk-dequant temp buffers in v1
+Subject: [PATCH 02/21] turboquant(cuda): drop bulk-dequant temp buffers in v1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -4798,7 +4798,7 @@ index f7403c91a..3cdb94d13 100644
 From ae6c1babefaae53296b52852151480d94dc0ba0a Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Tue, 5 May 2026 23:39:54 +0200
-Subject: [PATCH 03/20] =?UTF-8?q?turboquant(cuda):=20v2=20=E2=80=94=20real?=
+Subject: [PATCH 03/21] =?UTF-8?q?turboquant(cuda):=20v2=20=E2=80=94=20real?=
  =?UTF-8?q?=20attention=20math,=20validated=20on=20Llama-3.2-1B?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -5118,7 +5118,7 @@ index 3cdb94d13..c22a1bde0 100644
 From 9440913c842de58173a63d131f0919587b231c05 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 01:38:18 +0200
-Subject: [PATCH 04/20] turboquant(cuda): make v2 work end-to-end on
+Subject: [PATCH 04/21] turboquant(cuda): make v2 work end-to-end on
  dynamic-cache GQA models (LFM2-1.2B)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -5336,7 +5336,7 @@ index c22a1bde0..785a8276d 100644
 From 641e3d5dcb3c10a8416263745bfa6a648028d7ba Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 09:31:07 +0200
-Subject: [PATCH 05/20] =?UTF-8?q?turboquant(cuda):=20v3=20=E2=80=94=20on-d?=
+Subject: [PATCH 05/21] =?UTF-8?q?turboquant(cuda):=20v3=20=E2=80=94=20on-d?=
  =?UTF-8?q?evice=20fp16=20->=20fp32=20codebook=20conversion?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -5419,7 +5419,7 @@ index 785a8276d..217c7adde 100644
 From 9449f90205be55ad5e40e9f17ec30971b52f02f4 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 09:54:40 +0200
-Subject: [PATCH 06/20] turboquant(cuda): apply inline RoPE for do_rotary=1 GQA
+Subject: [PATCH 06/21] turboquant(cuda): apply inline RoPE for do_rotary=1 GQA
  models
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -5631,7 +5631,7 @@ index 217c7adde..0d9041879 100644
 From 509f3469b8101728be1a047c557a8d82f471dbcc Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 10:24:25 +0200
-Subject: [PATCH 07/20] =?UTF-8?q?turboquant(cuda):=20v4-lite=20=E2=80=94?=
+Subject: [PATCH 07/21] =?UTF-8?q?turboquant(cuda):=20v4-lite=20=E2=80=94?=
  =?UTF-8?q?=20fused=20FlashAttention-style=20kernel=20with=20online=20soft?=
  =?UTF-8?q?max?=
 MIME-Version: 1.0
@@ -5915,7 +5915,7 @@ index 0d9041879..45830eff6 100644
 From d3b013aabc47fa610d57cd35653e9e26fbdf2490 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 10:53:40 +0200
-Subject: [PATCH 08/20] =?UTF-8?q?turboquant(cuda):=20fix=20BSNH/BNSH=20str?=
+Subject: [PATCH 08/21] =?UTF-8?q?turboquant(cuda):=20fix=20BSNH/BNSH=20str?=
  =?UTF-8?q?ide=20mismatch=20in=20encode=20kernel=20=E2=80=94=20quality=200?=
  =?UTF-8?q?.18=20->=200.996?=
 MIME-Version: 1.0
@@ -6007,7 +6007,7 @@ index 45830eff6..a3dc28882 100644
 From 11e633b1de8ca0db18dd626796ecaba1a4ba3153 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 11:14:13 +0200
-Subject: [PATCH 09/20] turboquant(cuda): v5 q-tiled FlashAttention kernel (~2x
+Subject: [PATCH 09/21] turboquant(cuda): v5 q-tiled FlashAttention kernel (~2x
  prompt speedup at 4K)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -6254,7 +6254,7 @@ index a3dc28882..30f8a70b8 100644
 From 363b6dfa88f856e92778e567d3f4a9b6ccf74313 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 12:19:32 +0200
-Subject: [PATCH 10/20] =?UTF-8?q?turboquant:=20option=20A=20=E2=80=94=20ru?=
+Subject: [PATCH 10/21] =?UTF-8?q?turboquant:=20option=20A=20=E2=80=94=20ru?=
  =?UTF-8?q?ntime=20graph=20rewrite,=20no=20offline=20model=20conversion?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -6842,7 +6842,7 @@ index 232e7b946..07b5d5849 100644
 From b749d0fa928d3828e24e71e07d362f35b7a3b430 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 12:25:53 +0200
-Subject: [PATCH 11/20] =?UTF-8?q?turboquant(cuda):=20v6=20=E2=80=94=20wmma?=
+Subject: [PATCH 11/21] =?UTF-8?q?turboquant(cuda):=20v6=20=E2=80=94=20wmma?=
  =?UTF-8?q?=20tensor=20cores=20for=20Q*K^T=20(~20%=20extra=20prompt=20spee?=
  =?UTF-8?q?dup)?=
 MIME-Version: 1.0
@@ -7126,7 +7126,7 @@ index 30f8a70b8..0d7574a13 100644
 From b61ef5234f3622f692fe671098a0db360871f1bc Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 13:26:26 +0200
-Subject: [PATCH 12/20] =?UTF-8?q?turboquant(cuda):=20v7=20=E2=80=94=20skip?=
+Subject: [PATCH 12/21] =?UTF-8?q?turboquant(cuda):=20v7=20=E2=80=94=20skip?=
  =?UTF-8?q?=20lossy=20round-trip=20for=20new=20tokens=20+=20causal=20early?=
  =?UTF-8?q?-exit?=
 MIME-Version: 1.0
@@ -7324,7 +7324,7 @@ index 0d7574a13..ed48d62e9 100644
 From 490a019bbf0e82f24e88d6bb6f471de649df0491 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 13:31:26 +0200
-Subject: [PATCH 13/20] turboquant(cuda): tune wmma kBlockQ back to 32 at long
+Subject: [PATCH 13/21] turboquant(cuda): tune wmma kBlockQ back to 32 at long
  context
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -7359,7 +7359,7 @@ index ed48d62e9..26ac57579 100644
 From 006e15411e280c1b68d8f26f8eff4687df7af773 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 14:17:42 +0200
-Subject: [PATCH 14/20] =?UTF-8?q?turboquant(cuda):=20option=20=CE=B5=20?=
+Subject: [PATCH 14/21] =?UTF-8?q?turboquant(cuda):=20option=20=CE=B5=20?=
  =?UTF-8?q?=E2=80=94=20delegate=20prompt-step=20attention=20to=20FlashAtte?=
  =?UTF-8?q?ntion?=
 MIME-Version: 1.0
@@ -7510,7 +7510,7 @@ index 26ac57579..c489f1a2d 100644
 From c29ea03189a749a6b3bc9fc36eccb54fe718d084 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 14:54:09 +0200
-Subject: [PATCH 15/20] =?UTF-8?q?turboquant:=20last=5Ftoken=5Flogits=20pat?=
+Subject: [PATCH 15/21] =?UTF-8?q?turboquant:=20last=5Ftoken=5Flogits=20pat?=
  =?UTF-8?q?cher=20=E2=80=94=20unlocks=20long=20context=20(>32K)=20by=20sli?=
  =?UTF-8?q?cing=20hidden=20state=20before=20LM=20head=20matmul?=
 MIME-Version: 1.0
@@ -7680,7 +7680,7 @@ index 000000000..d644ff428
 From c26dd3e205be1a7156cc6582fe36e3652c4124aa Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 22:01:34 +0200
-Subject: [PATCH 16/20] turboquant(cuda): vectorize K/V smem loads in v4-lite +
+Subject: [PATCH 16/21] turboquant(cuda): vectorize K/V smem loads in v4-lite +
  v6 wmma decode kernels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -7773,7 +7773,7 @@ index c489f1a2d..121b2309d 100644
 From fc7f206dc377d81b85e776d59e23254e26f793fd Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Wed, 6 May 2026 22:20:42 +0200
-Subject: [PATCH 17/20] turboquant(cuda): tried cp.async double-buffered K/V
+Subject: [PATCH 17/21] turboquant(cuda): tried cp.async double-buffered K/V
  load, regressed at our tile size. Reverted to plain vectorised uint4 loads.
 
 cp.async pipelining adds cp.async.commit_group + cp.async.wait_group
@@ -7825,7 +7825,7 @@ index 121b2309d..d93e0477b 100644
 From 29376c8746a2c32dd32bf6964a6a63e29d9dc054 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Thu, 7 May 2026 11:27:04 +0200
-Subject: [PATCH 18/20] turboquant(webgpu): scaffold TurboQuant integration in
+Subject: [PATCH 18/21] turboquant(webgpu): scaffold TurboQuant integration in
  webgpu/group_query_attention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -8892,7 +8892,7 @@ index 8199366b0..dae470ad1 100644
 From b0ba97eff300571bfe651bf815d58d98996d5bd2 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Thu, 7 May 2026 21:53:29 +0200
-Subject: [PATCH 19/20] turboquant(webgpu): make Apple Silicon Metal path
+Subject: [PATCH 19/21] turboquant(webgpu): make Apple Silicon Metal path
  actually run
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -9171,7 +9171,7 @@ index 242113935..b1233c57d 100644
 From a9db715a85ab816f27f5d607cebe82c6d3fc3319 Mon Sep 17 00:00:00 2001
 From: Tim Pietrusky <tim.pietrusky@runpod.io>
 Date: Thu, 7 May 2026 22:40:28 +0200
-Subject: [PATCH 20/20] =?UTF-8?q?turboquant(webgpu):=20wire=20encode=20+?=
+Subject: [PATCH 20/21] =?UTF-8?q?turboquant(webgpu):=20wire=20encode=20+?=
  =?UTF-8?q?=20fix=20K/V=20layout=20for=20FA=20=E2=80=94=20quality=20matche?=
  =?UTF-8?q?s=20CUDA?=
 MIME-Version: 1.0
@@ -9493,6 +9493,197 @@ index b1233c57d..5d4c0398c 100644
    // Pack K indices into u32s.  At 4 bits/index, 8 indices per u32.
    if (key_bits == 4) {
      if (tid < KEY_PACKED_U32) {
+-- 
+2.50.1 (Apple Git-155)
+
+
+From f14ffb27099835c56fbdfbdc194f6d51ec11c029 Mon Sep 17 00:00:00 2001
+From: Tim Pietrusky <tim.pietrusky@runpod.io>
+Date: Mon, 18 May 2026 18:02:24 +0200
+Subject: [PATCH 21/21] turboquant(webgpu): ApplyAttention fallback when WebGPU
+ Subgroups missing
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ApplyFlashAttention requires WebGPU Subgroups, which today means
+Chrome 136+ on the user's machine.  Safari WebKit and Firefox ship
+WebGPU now but not Subgroups, and that's a meaningful ship blocker
+for transformers.js users on those browsers.
+
+This adds a non-flash fallback inside RunTurboQuantAttention that
+routes through ApplyAttention when subgroups are unavailable:
+
+  - Prompt step: transfer fresh Q/K/V to BNSH, ApplyAttention with
+    past_seq=0 and the freshly-encoded packed cache populated on the
+    side (same encode step regardless of which attention kernel runs).
+  - Decode step: K/V scratch is already BNSH from the decode shader,
+    only Q needs transfer.
+
+KV-cache layout, encode, and decode kernels are unchanged — the
+fallback only swaps the final attention compute.
+
+Diagnostic env var: ORT_TQ_DISABLE_FA=1 forces the fallback even on
+subgroups-capable adapters, so the Safari/Firefox path can be tested
+from a dev machine.
+
+Local Mac (Apple Silicon Metal, M-series), Qwen3.5-0.8B-Text @ 4K:
+
+  Default (FA path):      TQ decode 27.8 ms/tok (35.95 tok/s)
+  Fallback (no subgroups): TQ decode 13.9 ms/tok (71.87 tok/s)
+
+The fallback is actually FASTER at decode on our shape because the
+split-Vx kernel is more cache-friendly for (small Q, large cached K).
+Prompt step is slightly slower (~25%) due to BNSH transfer overhead.
+Both produce coherent output (no shape errors, no NaN).
+---
+ .../webgpu/bert/turboquant_attention.cc       | 115 +++++++++++++++---
+ 1 file changed, 96 insertions(+), 19 deletions(-)
+
+diff --git a/onnxruntime/contrib_ops/webgpu/bert/turboquant_attention.cc b/onnxruntime/contrib_ops/webgpu/bert/turboquant_attention.cc
+index 6dfbc1362..79bcccfde 100644
+--- a/onnxruntime/contrib_ops/webgpu/bert/turboquant_attention.cc
++++ b/onnxruntime/contrib_ops/webgpu/bert/turboquant_attention.cc
+@@ -1,6 +1,7 @@
+ // Copyright (c) Microsoft Corporation. All rights reserved.
+ // Licensed under the MIT License.
+ 
++#include <cstdlib>
+ #include "contrib_ops/webgpu/bert/turboquant_attention.h"
+ #include "contrib_ops/webgpu/bert/flash_attention.h"
+ #include "contrib_ops/webgpu/bert/attention_common.h"
+@@ -191,13 +192,62 @@ Status RunTurboQuantAttention(onnxruntime::webgpu::ComputeContext& context,
+   });
+   ORT_RETURN_IF_ERROR(context.RunProgram(encode));
+ 
+-  // Step 2: prompt step uses Option ε — run standard FA on fresh fp16 K/V.
+-  // The cache is now correctly populated for the next step.
++  // ApplyFlashAttention requires WebGPU subgroups (Chrome 136+).  When that
++  // feature is missing — Safari WebKit, Firefox today, older Chrome — we
++  // route through the non-FA `ApplyAttention` path instead.  The fallback
++  // costs us the fused-attention speedup but keeps TurboQuant correctness
++  // intact, and it's the only browser path that exists for those engines.
++  const bool has_subgroups = context.HasFeature(wgpu::FeatureName::Subgroups);
++  // Escape hatch: set ORT_TQ_DISABLE_FA=1 to force the ApplyAttention
++  // fallback even on subgroups-capable adapters.  Useful for diagnosing
++  // the Safari / Firefox code path on dev machines that have Chrome's
++  // subgroups feature.  Does not change KV-cache layout or quality —
++  // only routes scoring through the non-flash kernels.
++  const bool force_fallback = std::getenv("ORT_TQ_DISABLE_FA") != nullptr;
++  const bool use_fa = has_subgroups && !force_fallback;
++
++  // Step 2: prompt step uses Option ε — run standard FA on fresh fp16 K/V
++  // (when subgroups are available).  The cache is now correctly populated
++  // for the next step regardless of which attention kernel we pick.
+   if (past_seq_len == 0) {
+-    return ApplyFlashAttention(query, key, value, attention_bias, output,
+-                               nullptr, nullptr, nullptr, nullptr,
+-                               params, context, /*seqlens_k=*/nullptr,
+-                               cos_cache, sin_cache, head_sink);
++    if (use_fa) {
++      return ApplyFlashAttention(query, key, value, attention_bias, output,
++                                 nullptr, nullptr, nullptr, nullptr,
++                                 params, context, /*seqlens_k=*/nullptr,
++                                 cos_cache, sin_cache, head_sink);
++    }
++    // No-subgroups fallback: transfer Q/K/V to BNSH and call ApplyAttention.
++    const TensorShape q_bnsh{
++        static_cast<int64_t>(batch_size),
++        static_cast<int64_t>(params.num_heads_),
++        static_cast<int64_t>(new_seq_len),
++        static_cast<int64_t>(head_dim),
++    };
++    const TensorShape kv_bnsh{
++        static_cast<int64_t>(batch_size),
++        static_cast<int64_t>(kv_num_heads),
++        static_cast<int64_t>(new_seq_len),
++        static_cast<int64_t>(head_dim),
++    };
++    Tensor q_bnsh_t = context.CreateGPUTensor(query->DataType(), q_bnsh);
++    Tensor k_bnsh_t = context.CreateGPUTensor(key->DataType(), kv_bnsh);
++    Tensor v_bnsh_t = context.CreateGPUTensor(value->DataType(), kv_bnsh);
++    ORT_RETURN_IF_ERROR(TransferBSDToBNSH(
++        context, params.num_heads_, new_seq_len, head_dim, query, nullptr, 0, &q_bnsh_t));
++    ORT_RETURN_IF_ERROR(TransferBSDToBNSH(
++        context, kv_num_heads, new_seq_len, head_dim, key, nullptr, 0, &k_bnsh_t));
++    ORT_RETURN_IF_ERROR(TransferBSDToBNSH(
++        context, kv_num_heads, new_seq_len, head_dim, value, nullptr, 0, &v_bnsh_t));
++    WebgpuAttentionParameters aa_params = params;
++    aa_params.qkv_format_ = Q_K_V_BNSH;
++    aa_params.past_sequence_length_ = 0;
++    aa_params.seqlen_past_kv_cache_ = 0;
++    aa_params.total_sequence_length_ = static_cast<int>(new_seq_len);
++    return ApplyAttention(&q_bnsh_t, &k_bnsh_t, &v_bnsh_t, attention_bias,
++                          /*past_key=*/nullptr, /*past_value=*/nullptr,
++                          output, /*present_key=*/nullptr, /*present_value=*/nullptr,
++                          /*output_qk=*/nullptr, aa_params, context,
++                          head_sink, /*seqlen_k=*/nullptr, local_window_size);
+   }
+ 
+   // Step 3: decode all present slots → fp16 K/V scratch in BNSH layout.
+@@ -230,22 +280,49 @@ Status RunTurboQuantAttention(onnxruntime::webgpu::ComputeContext& context,
+   });
+   ORT_RETURN_IF_ERROR(context.RunProgram(decode));
+ 
+-  // Step 4: standard FlashAttention on the dequantised K/V scratch.
++  // Step 4: attention on the dequantised K/V scratch.
+   //
+   // k_scratch / v_scratch are BNSH-laid-out (this is the natural cache layout
+   // and matches what FA's `CopyKVCache` writes to its internal present_key).
+-  // Tell FA to read them as BNSH via Q_K_V_BSNH_BNSH_BNSH (Q stays BSNH).  We
+-  // also override kv_sequence_length to the FULL present length and clear
+-  // past_seq so CopyKVCache treats k_scratch as the entire present cache.
+-  WebgpuAttentionParameters fa_params = params;
+-  fa_params.qkv_format_ = Q_K_V_BSNH_BNSH_BNSH;
+-  fa_params.kv_sequence_length_ = static_cast<int>(total_seq_len);
+-  fa_params.past_sequence_length_ = 0;
+-  fa_params.seqlen_past_kv_cache_ = 0;
+-  return ApplyFlashAttention(query, &k_scratch, &v_scratch, attention_bias, output,
+-                             nullptr, nullptr, nullptr, nullptr,
+-                             fa_params, context, /*seqlens_k=*/nullptr,
+-                             cos_cache, sin_cache, head_sink);
++  if (use_fa) {
++    // FA path: tell it to read K/V as BNSH via Q_K_V_BSNH_BNSH_BNSH (Q stays
++    // BSNH).  Override kv_sequence_length to the FULL present length and
++    // clear past_seq so CopyKVCache treats k_scratch as the entire present
++    // cache.
++    WebgpuAttentionParameters fa_params = params;
++    fa_params.qkv_format_ = Q_K_V_BSNH_BNSH_BNSH;
++    fa_params.kv_sequence_length_ = static_cast<int>(total_seq_len);
++    fa_params.past_sequence_length_ = 0;
++    fa_params.seqlen_past_kv_cache_ = 0;
++    return ApplyFlashAttention(query, &k_scratch, &v_scratch, attention_bias, output,
++                               nullptr, nullptr, nullptr, nullptr,
++                               fa_params, context, /*seqlens_k=*/nullptr,
++                               cos_cache, sin_cache, head_sink);
++  }
++
++  // No-subgroups fallback: transfer Q (BSNH) to BNSH and call ApplyAttention.
++  // K/V scratch are already BNSH from the decode shader, so they pass through
++  // as-is.  We feed the entire present cache as K/V and set past_seq=0 so
++  // ApplyAttention doesn't try to do its own past-merging.
++  const TensorShape q_bnsh{
++      static_cast<int64_t>(batch_size),
++      static_cast<int64_t>(params.num_heads_),
++      static_cast<int64_t>(new_seq_len),
++      static_cast<int64_t>(head_dim),
++  };
++  Tensor q_bnsh_t = context.CreateGPUTensor(query->DataType(), q_bnsh);
++  ORT_RETURN_IF_ERROR(TransferBSDToBNSH(
++      context, params.num_heads_, new_seq_len, head_dim, query, nullptr, 0, &q_bnsh_t));
++  WebgpuAttentionParameters aa_params = params;
++  aa_params.qkv_format_ = Q_K_V_BNSH;
++  aa_params.kv_sequence_length_ = static_cast<int>(total_seq_len);
++  aa_params.past_sequence_length_ = 0;
++  aa_params.seqlen_past_kv_cache_ = 0;
++  return ApplyAttention(&q_bnsh_t, &k_scratch, &v_scratch, attention_bias,
++                        /*past_key=*/nullptr, /*past_value=*/nullptr,
++                        output, /*present_key=*/nullptr, /*present_value=*/nullptr,
++                        /*output_qk=*/nullptr, aa_params, context,
++                        head_sink, /*seqlen_k=*/nullptr, local_window_size);
+ }
+ 
+ }  // namespace webgpu
 -- 
 2.50.1 (Apple Git-155)
 
