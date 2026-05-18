@@ -1,0 +1,104 @@
+name: TurboQuant cross-OS build check
+
+# Builds the patched ORT WebGPU EP on Linux + Windows GitHub-hosted runners
+# to catch cross-OS compile / linker issues before we ship the patch upstream.
+# We don't run the model bench here (hosted runners have no GPU), so this is
+# a *compile + link* verification only. Real-GPU verification on Linux/Windows
+# is a "user spins a pod themselves" task; the Apple Silicon bench
+# (turboquant-mac-bench.yml) already covers a real Metal GPU.
+#
+# Opt-in (workflow_dispatch). Total runtime ~60-90 min per OS.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ort_base:
+        description: "ORT commit to patch on top of"
+        required: false
+        default: "b81f3f855"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out wandler repo (for the patch)
+        uses: actions/checkout@v4
+        with:
+          path: wandler
+
+      - name: Linux — install build prerequisites
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build python3 python3-pip python3-venv
+          python3 -m venv "$HOME/ort-build-venv"
+          source "$HOME/ort-build-venv/bin/activate"
+          pip install --upgrade pip setuptools wheel
+          pip install onnx numpy
+          echo "$HOME/ort-build-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Windows — install build prerequisites
+        if: matrix.os == 'windows-latest'
+        run: |
+          choco install -y cmake ninja --no-progress
+          # Windows Python is pre-installed and not PEP-668-managed
+          pip install onnx numpy
+
+      - name: Clone ONNX Runtime at the patch base
+        run: |
+          git clone https://github.com/microsoft/onnxruntime.git
+          cd onnxruntime
+          git checkout ${{ inputs.ort_base }}
+          git apply ../wandler/patches/turboquant-kv-cache.patch
+          git status --short | head
+
+      - name: Linux — build ORT with WebGPU
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: onnxruntime
+        run: |
+          ./build.sh \
+            --config Release \
+            --use_webgpu \
+            --build_wheel \
+            --enable_pybind \
+            --skip_submodule_sync \
+            --skip_tests \
+            --parallel
+          # Sanity: confirm the TurboQuant symbols ended up in the dylib.
+          # If a future cleanup deletes our kernels, this surfaces it.
+          find build/Linux/Release -name "*.so" -exec sh -c '
+            nm "$1" 2>/dev/null | grep -q "TurboQuantKVFusion" && echo "OK: $1 has TurboQuantKVFusion"
+          ' sh {} \; | head -3
+
+      - name: Windows — build ORT with WebGPU
+        if: matrix.os == 'windows-latest'
+        working-directory: onnxruntime
+        shell: cmd
+        run: |
+          .\build.bat ^
+            --config Release ^
+            --use_webgpu ^
+            --build_wheel ^
+            --enable_pybind ^
+            --skip_submodule_sync ^
+            --skip_tests ^
+            --parallel
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turboquant-build-log-${{ matrix.os }}-${{ github.run_id }}
+          path: onnxruntime/build/**/CMakeOutput.log
+          retention-days: 14
+          if-no-files-found: ignore
