@@ -847,7 +847,7 @@ hermes config set model.base_url http://localhost:8000/v1
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
 						src="/assets/runpod-wordmark-text.webp"
-						alt="RunPod"
+						alt="Runpod"
 						width={90}
 						height={20}
 						className="opacity-70 group-hover:opacity-100 transition-opacity"

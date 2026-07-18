@@ -1,6 +1,6 @@
-# Wandler RunPod WebGPU Image
+# Wandler Runpod WebGPU Image
 
-This image is for testing Wandler with ONNX Runtime Node WebGPU on RunPod.
+This image is for testing Wandler with ONNX Runtime Node WebGPU on Runpod.
 
 Build:
 
@@ -23,7 +23,7 @@ runpod/wandler-webgpu:sha-<commit>
 runpod/wandler-webgpu:latest # only on main
 ```
 
-RunPod pod requirements:
+Runpod pod requirements:
 
 ```bash
 NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics

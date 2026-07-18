@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Keep the RunPod/A2GO image behavior that makes SSH available, then run Wandler
+# Keep the Runpod/A2GO image behavior that makes SSH available, then run Wandler
 # as the foreground service for this image.
 if [ -f /opt/a2go/entrypoint-common.sh ]; then
   # shellcheck source=/dev/null
@@ -34,7 +34,7 @@ set -e
 
 echo "Wandler exited with status ${status}."
 if [ "${WANDLER_KEEP_ALIVE_ON_EXIT:-true}" = "true" ]; then
-  echo "Keeping container alive for RunPod SSH debugging. Set WANDLER_KEEP_ALIVE_ON_EXIT=false to exit instead."
+  echo "Keeping container alive for Runpod SSH debugging. Set WANDLER_KEEP_ALIVE_ON_EXIT=false to exit instead."
   sleep infinity
 fi
 

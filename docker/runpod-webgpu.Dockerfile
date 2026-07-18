@@ -12,7 +12,7 @@ ENV WANDLER_LOG_LEVEL=debug
 ENV PATH=/opt/wandler/node_modules/.bin:$PATH
 
 # Install Vulkan loader/tools only. Do not bake NVIDIA driver packages here:
-# RunPod's NVIDIA runtime bind-mounts host-matched driver libraries at startup,
+# Runpod's NVIDIA runtime bind-mounts host-matched driver libraries at startup,
 # and image-baked libnvidia-* versions can break NVML/CUDA with version mismatch.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
